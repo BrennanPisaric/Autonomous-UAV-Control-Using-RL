@@ -1,0 +1,6 @@
+numpy
+torch
+h5py
+matplotlib
+pybind11
+jupyter
