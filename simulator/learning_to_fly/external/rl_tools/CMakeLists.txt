@@ -342,4 +342,3 @@ add_library(rl_tools::optimizations ALIAS rl_tools_optimizations)
 add_library(rl_tools::optimizations_cuda ALIAS rl_tools_optimizations_cuda)
 add_library(rl_tools::rl_tools ALIAS rl_tools)
 
-add_subdirectory(src)

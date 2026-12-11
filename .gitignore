@@ -1,0 +1,6 @@
+# Made by build_sim.sh and by running the notebook
+build/
+checkpoints/
+logs/
+__pycache__/
+.ipynb_checkpoints/
