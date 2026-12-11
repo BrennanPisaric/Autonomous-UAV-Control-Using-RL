@@ -19,7 +19,7 @@ EVAL_ENV = {
     'L2F_MISSION_V_DOWN': '0.25',       # landing speed (m/s)
     'L2F_EVAL_GE': '1',                 # ground-effect strength
     'L2F_EVAL_NOISE': '1',              # sensor-noise scale (1 = normal noise)
-    'L2F_DR_SCALE': '0.5',              # domain randomization at half the paper's ranges, when on
+    'L2F_DR_SCALE': '0.5',              # domain randomization at half the simulator's default ranges, when on
     'L2F_EVAL_DELAY_MS': '6',           # control delay (ms)
     'L2F_EVAL_KI': '0',                 # no outer integrator: the actor flies alone
     'L2F_MOTOR_GAIN': str(MOTOR_GAIN),  # (motor mismatch applies with domain randomization)

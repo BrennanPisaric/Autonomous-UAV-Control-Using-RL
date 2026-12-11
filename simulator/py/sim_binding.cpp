@@ -1,7 +1,7 @@
-// Python module of the l2f simulator (plan A2): the training's C++ environment,
-// stepped from Python. Same headers and the same -D flags as l2f/sim/train_mission.sh
-// (one module per build), so the physics, noise, randomization, mission episodes and
-// rewards are exactly the ones C++ training uses.
+// Python module of the simulator (imported by the notebook as l2f_sim): the C++
+// environment, stepped from Python. It uses the same headers and the same -D flags
+// (set in build_sim.sh) as the C++ evaluator, so the physics, noise, randomization,
+// mission episodes and rewards are the same in training and in the flight test.
 //
 // One Sim holds n independent environments and one random-number generator, and
 // follows the loop of rl_tools' off-policy runner (off_policy_runner/
@@ -14,7 +14,7 @@
 //   r = sum_k w_k * u_k,   w = weights()   (w_0 = 1; u_0 = the survival bonus, or on
 //   the terminating step the crash penalty / landing payout, with all other u_k = 0)
 //
-// Built by learning_to_fly/src/CMakeLists.txt with -DL2F_BUILD_PYTHON=ON.
+// Built by learning_to_fly/src/CMakeLists.txt (run ./build_sim.sh).
 #include "../learning_to_fly/src/training.h"
 
 #include <highfive/H5File.hpp>
@@ -193,7 +193,7 @@ public:
     void set_progress(T p){
         for(auto& env: envs) env.mission.progress = p;
     }
-    // Waypoint jump curriculum (L2F_WAYPOINT_RAMP in train.py); -1 = follow set_progress.
+    // Waypoint jump curriculum; -1 = follow set_progress (the notebook leaves it at that).
     void set_waypoint_progress(T p){
         for(auto& env: envs) env.mission.waypoint_progress = p;
     }
@@ -291,7 +291,7 @@ private:
 };
 
 // Reference rollout written directly against the simulator, in the runner's call
-// order, for the test that the Sim API reproduces it (l2f/py/test_sim.py). Actions:
+// order, to check that the Sim API reproduces it. Not used by the notebook. Actions:
 // a_k(t) = clip(hover + 0.3 sin(0.05 t + k)); resets at a termination or step_limit.
 py::dict reference_rollout(std::uint64_t seed, TI steps){
     DEVICE dev;
@@ -345,7 +345,8 @@ py::dict reference_rollout(std::uint64_t seed, TI steps){
     return out;
 }
 
-// rl_tools' own TD3 updates on data given from Python (plan A5 check, l2f/py/test_td3.py):
+// rl_tools' own TD3 updates on data given from Python, to check a PyTorch TD3 against it
+// (not used by the notebook):
 // actor-critic initialized by rl_tools (init_weights with `seed`), then train_critic /
 // train_actor / target updates exactly as rl_tools' TD3 loop calls them, on the batches and
 // target-smoothing noise passed in. The PyTorch TD3 run on the same data must match it.
@@ -460,7 +461,7 @@ private:
 };
 
 // Actor of a checkpoint (.h5) evaluated by rl_tools on observations (n, OBS_DIM): the
-// C++ reference for the PyTorch actor (l2f/py/test_networks.py).
+// C++ reference to check the PyTorch actor against. Not used by the notebook.
 py::array_t<T> evaluate_actor(const std::string& path, py::array_t<T, py::array::c_style | py::array::forcecast> observations){
     DEVICE dev;
     typename CONFIG::ACTOR_TYPE actor;
@@ -515,8 +516,8 @@ py::dict info(){
 #else
     d["sensor_sim"] = false;
 #endif
-    // the reward-weight curriculum (curriculum.h) is off in the untuned-reward build; train.py
-    // applies the curriculum itself, so it must know
+    // the reward-weight curriculum (curriculum.h) is off in the untuned-reward build; a Python
+    // trainer that applies the curriculum itself needs to know
 #ifdef L2F_REWARD_UNIFORM
     d["weight_curriculum"] = false;
 #else
