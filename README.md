@@ -2,7 +2,7 @@
 
 We train a controller for a simulated Crazyflie 2.1 Brushless quadrotor with two actor-critic
 algorithms, **TD3** and **PPO**, and compare them on the same flight test.
-Everything is in `4P83_Project.ipynb`, which contains the outputs of our runs and explains both methods.
+Everything is in `4P83_Project.ipynb`, which also explains both methods.
 
 ## Setup (one time)
 
@@ -27,13 +27,14 @@ This builds the simulator into `build/`. Build with the same Python you run Jupy
 jupyter notebook 4P83_Project.ipynb
 ```
 
-Run the cells in order. Run the PPO section from a fresh kernel. Each algorithm trains for
-2M simulator steps (several hours on a CPU). Trained actors are saved under `checkpoints/`.
+Run the cells in order: setup, TD3 (train), PPO (train), then the 5-seed comparison.
+Each training run is 2M simulator steps (10–15 minutes on our machine), so the whole
+notebook (12 runs) takes about 2.5 hours.
 
 ## Results
 
 Each final actor flies a scripted mission 15 times per condition: take off to 0.75 m, hover,
-fly a 0.6 m circle in 10 s, and land.
+fly a 0.6 m circle in 10 s, and land. Single run (seed 0):
 
 | Condition | TD3 crashes | TD3 circle error | PPO crashes | PPO circle error |
 | --- | ---: | ---: | ---: | ---: |
@@ -45,3 +46,5 @@ Hover jitter (spread of the motor commands while hovering; lower is smoother): T
 
 Both fly the clean mission about equally well. PPO is more robust to a randomized drone and  
 much smoother on the motors; TD3 is slightly better with position-estimate jumps.
+
+The notebook also tests a figure 8 and compares 5 seeds per algorithm; those results will be added after the next full run.
