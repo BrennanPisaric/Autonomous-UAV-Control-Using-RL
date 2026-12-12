@@ -18,10 +18,28 @@ python3 -m pip install -r requirements.txt
 ./build_sim.sh
 ```
 
+If the above bash script doesn't work, run the following:
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+If venv is unavilable run:
+```bash
+sudo apt update
+sudo apt install python3-venv
+```
+
+Then retry the above command
+
 This builds the simulator into `build/`. Build with the same Python you run Jupyter with:
 `PYTHON=/path/to/python3 ./build_sim.sh`.
 
 ## Run
+```bash
+source .venv/bin/activate
+```
 
 ```bash
 jupyter notebook 4P83_Project.ipynb
