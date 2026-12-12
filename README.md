@@ -68,30 +68,41 @@ was also used for tuning, so the five-seed comparison includes that tuning seed.
 
 ## Results
 
-The seed-0 sweeps selected TD3 with an exploration standard deviation of **0.05**
-and PPO with a clip epsilon of **0.1**. TD3's two best settings tied on clean-flight
-crashes and circle error, and 0.05 had lower hover jitter. PPO's 0.1 setting had
-the lowest clean-flight circle error among its three settings.
+### Seed 0 Hyperparameter Sweeps
 
-The final comparison used these settings across training seeds 0–4, with 2 million
-simulator steps per seed and 15 flights per test condition. Values are mean ± standard
-deviation across the five seeds. Seed 0 also informed hyperparameter selection.
-Tracking error refers to the circle in the first three tests and to the figure-eight
-path in the last test. Hover jitter is the spread of motor commands during hover
-and is only reported for the scripted mission.
+The table shows the clean-flight results used to select the winning settings in bold.
+TD3 selected **0.05** because it tied with 0.1 on crashes and circle error and had
+lower hover jitter. All three PPO settings had zero crashes, and **0.1** had the
+lowest circle error.
+
+| Algorithm | Hyperparameter | Setting | Crashes (out of 15) | Circle Error (cm) | Hover Jitter |
+| --- | --- | ---: | ---: | ---: | ---: |
+| TD3 | `explore_std` | **0.05** | 0 | 9.0 | 0.143 |
+| TD3 | `explore_std` | 0.1 | 0 | 9.0 | 0.357 |
+| TD3 | `explore_std` | 0.2 | 11 | 22.7 | 0.456 |
+| PPO | `clip_epsilon` | **0.1** | 0 | 8.8 | 0.029 |
+| PPO | `clip_epsilon` | 0.2 | 0 | 9.6 | 0.033 |
+| PPO | `clip_epsilon` | 0.3 | 0 | 11.1 | 0.038 |
+
+### Five-Seed Comparison
+
+The selected settings were evaluated across training seeds 0–4, with 2 million
+simulator steps per seed and 15 flights per test condition. Values are mean ±
+standard deviation across seeds. Seed 0 also informed hyperparameter selection.
+Tracking error measures distance from the circle or figure-eight path. Hover jitter
+measures the spread of motor commands during hover and is N/A for Figure 8.
 
 | Algorithm | Test | Crashes (out of 15) | Tracking Error (cm) | Hover Jitter |
 | --- | --- | ---: | ---: | ---: |
 | TD3 | Clean | 8.8 ± 7.2 | 63.1 ± 45.0 | 0.265 ± 0.114 |
 | TD3 | Randomized | 9.0 ± 5.4 | 89.0 ± 75.1 | 0.240 ± 0.085 |
 | TD3 | 1% Position Jumps | 8.8 ± 7.2 | 64.4 ± 44.6 | 0.277 ± 0.102 |
-| TD3 | Figure 8 | 5.2 ± 4.1 | 25.7 ± 4.5 | — |
+| TD3 | Figure 8 | 5.2 ± 4.1 | 25.7 ± 4.5 | N/A |
 | PPO | Clean | 0.0 ± 0.0 | 9.1 ± 0.5 | 0.028 ± 0.002 |
 | PPO | Randomized | 0.4 ± 0.5 | 10.0 ± 0.4 | 0.028 ± 0.002 |
 | PPO | 1% Position Jumps | 0.0 ± 0.0 | 11.5 ± 0.6 | 0.057 ± 0.005 |
-| PPO | Figure 8 | 0.2 ± 0.4 | 15.7 ± 1.1 | — |
+| PPO | Figure 8 | 0.2 ± 0.4 | 15.7 ± 1.1 | N/A |
 
-PPO had fewer crashes and lower tracking error in all four conditions, with lower
-hover jitter in all three scripted mission tests. On clean flights, PPO completed
-all 75 flights, while TD3 crashed in 44 of 75. TD3's clean-flight results varied
-substantially across seeds, ranging from zero crashes to 15 out of 15.
+PPO had fewer crashes and lower mean tracking error in all four conditions, and
+lower hover jitter in all three scripted mission tests. PPO completed all 75 clean
+flights. TD3 crashed in 44 of 75, with crashes ranging from 0 to 15 per seed.
